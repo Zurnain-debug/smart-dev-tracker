@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | Smart Dev Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="dashboard-header">
+      <div>
+        <h1>Dashboard</h1>
+        <p>Manage your tasks and error logs</p>
+      </div>
+      <button id="logoutBtn" class="btn secondary">Logout</button>
+    </header>
+
+    <section class="dashboard-grid">
+      <div class="card stats-card">
+        <h2>Analytics</h2>
+        <div class="stat-row"><span>Total Tasks</span><span id="totalTasks">0</span></div>
+        <div class="stat-row"><span>Completed</span><span id="completedTasks">0</span></div>
+        <div class="stat-row"><span>Pending</span><span id="pendingTasks">0</span></div>
+        <div class="stat-row"><span>Productivity</span><span id="productivity">0%</span></div>
+        <p id="suggestionText" class="suggestion">Improve consistency</p>
+      </div>
+
+      <div class="card task-card">
+        <h2>Create Task</h2>
+        <form id="taskForm">
+          <div class="form-control">
+            <label for="taskTitle">Title</label>
+            <input type="text" id="taskTitle" required />
+          </div>
+          <div class="form-control">
+            <label for="taskDescription">Description</label>
+            <textarea id="taskDescription" rows="3" required></textarea>
+          </div>
+          <div class="form-control">
+            <label for="taskDeadline">Deadline</label>
+            <input type="date" id="taskDeadline" required />
+          </div>
+          <button type="submit" class="btn">Add Task</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="card list-card">
+      <h2>Your Tasks</h2>
+      <div id="taskList"></div>
+    </section>
+
+    <section class="card list-card">
+      <h2>Error Logs</h2>
+      <form id="errorForm">
+        <div class="form-control">
+          <label for="errorTitle">Title</label>
+          <input type="text" id="errorTitle" required />
+        </div>
+        <div class="form-control">
+          <label for="errorDescription">Description</label>
+          <textarea id="errorDescription" rows="3" required></textarea>
+        </div>
+        <div class="form-control">
+          <label for="errorSolution">Solution</label>
+          <textarea id="errorSolution" rows="2" required></textarea>
+        </div>
+        <button type="submit" class="btn">Log Error</button>
+      </form>
+      <div id="errorList"></div>
+    </section>
+
+    <div id="messageBox" class="message-box"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
